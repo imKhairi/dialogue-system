@@ -10,7 +10,8 @@ namespace Khairi.DialogueSystem.StartingVariables
     [Serializable]
     public struct StartingVariableWrapper
     {
-        [SerializeReference, SubclassSelector]
+        // BUG: Unity doesn't support SerializeReference inside struct in serialized dictionary
+        [/*SerializeReference, */SubclassSelector]
         public IStartingVariable Variable;
     }
 

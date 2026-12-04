@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using AYellowpaper.SerializedCollections;
 using EditorAttributes;
 using Khairi.DialogueSystem.StartingVariables;
 
@@ -21,8 +20,8 @@ namespace Khairi.DialogueSystem
         [Space]
         [Title("Variables")]
         [HelpBox(nameof(VariablesHelpBoxMessage), MessageMode.None, StringInputMode.Dynamic, true)]
-        [SerializedDictionary("Variable Name", "Value")]
-        [SerializeField] private SerializedDictionary<string, StartingVariableWrapper> _startingVariables = new();
+        [DictionaryDisplay(keyLabel = "Variable Name", valueLabel = "Value")]
+        [SerializeField] private Dictionary<string, StartingVariableWrapper> _startingVariables = new();
 
         [Space]
         [Title("Events")]
