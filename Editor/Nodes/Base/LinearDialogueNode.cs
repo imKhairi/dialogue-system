@@ -28,7 +28,7 @@ namespace Khairi.DialogueSystem.Editor
                 throw new InvalidOperationException($"Expected runtime node of type does not match editor node type.");
 
             // Link next node
-            var nextNode = GetOutputPortByName(FlowPortName).firstConnectedPort?.GetNode();
+            var nextNode = GetOutputPortByName(FlowPortName).FirstConnectedPort?.GetNode();
             if (nextNode is not IDialogueNode nextFlowNode)
                 return;
 

@@ -51,7 +51,7 @@ namespace Khairi.DialogueSystem.Editor
             // Check for variable name conflicts by ensuring that all variable names are unique within the graph.
             var variables = GetVariables().ToList();
             var duplicateVariableNames = variables
-                .GroupBy(v => v.name)
+                .GroupBy(v => v.Name)
                 .Where(g => g.Count() > 1)
                 .Select(g => g.Key);
 
@@ -73,7 +73,7 @@ namespace Khairi.DialogueSystem.Editor
                 {
                     // If no connections are made from the StartNode, log an error.
                     var startNode = startNodes[0];
-                    if (startNode.GetOutputPortByName(DialogueNode.FlowPortName).firstConnectedPort == null)
+                    if (startNode.GetOutputPortByName(DialogueNode.FlowPortName).FirstConnectedPort == null)
                         logger.LogError("The StartNode is not connected to any node.", startNode);
 
                     break;
@@ -103,10 +103,10 @@ namespace Khairi.DialogueSystem.Editor
     {
         public static InputPort<T> ToInputPort<T>(this IPort port)
         {
-            Assert.IsTrue(port.direction == PortDirection.Input, $"Couldn't convert port '{port.name}' to InputPort. The port's direction must be Input.");
+            Assert.IsTrue(port.Direction == PortDirection.Input, $"Couldn't convert port '{port.Name}' to InputPort. The port's direction must be Input.");
 
             // Get the source port providing input to "port" (null if no connection exists)
-            var sourcePort = port.firstConnectedPort;
+            var sourcePort = port.FirstConnectedPort;
 
             switch (sourcePort?.GetNode())
             {
@@ -137,14 +137,14 @@ namespace Khairi.DialogueSystem.Editor
                 case IVariableNode node:
                 {
                     // If connected to a variable node, return an InputPort that will look up the variable's value at runtime using the variable's name.
-                    return new VariableInputPort<T>(node.variable.name);
+                    return new VariableInputPort<T>(node.Variable.Name);
                 }
 
                 case IEvaluatorNode node:
                 {
                     // If connected to an evaluator node, create a runtime evaluator and return it wrapped in an InputPort that
                     // can be evaluated at runtime with the evaluator (source) port name to get the value of the port.
-                    return new EvaluatorInputPort<T>(node.CreateRuntimeEvaluator(), sourcePort.name);
+                    return new EvaluatorInputPort<T>(node.CreateRuntimeEvaluator(), sourcePort.Name);
                 }
 
                 // If not connected to any node, attempt to get the port's embedded value.
@@ -192,7 +192,7 @@ namespace Khairi.DialogueSystem.Editor
         public static T ResolvePortValue<T>(this IPort port)
         {
             // Get the source port providing input to "port" (null if no connection exists)
-            var sourcePort = port.firstConnectedPort;
+            var sourcePort = port.FirstConnectedPort;
 
             switch (sourcePort?.GetNode())
             {
@@ -204,7 +204,7 @@ namespace Khairi.DialogueSystem.Editor
 
                 case IVariableNode node:
                 {
-                    node.variable.TryGetDefaultValue(out T variableValue);
+                    node.Variable.TryGetDefaultValue(out T variableValue);
                     return variableValue;
                 }
 

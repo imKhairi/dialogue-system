@@ -58,7 +58,7 @@ namespace Khairi.DialogueSystem.Editor
 
             if (!graph.TryGetStartNode(out var startNode))
             {
-                Debug.LogWarning($"Dialogue Graph \"{graph.name}\" ({ctxAssetPath}) is missing a Start Node.", runtimeAsset);
+                Debug.LogWarning($"Dialogue Graph \"{graph.Name}\" ({ctxAssetPath}) is missing a Start Node.", runtimeAsset);
                 return runtimeAsset;
             }
 
@@ -75,7 +75,7 @@ namespace Khairi.DialogueSystem.Editor
 
             // Follow the connection from the start node to find the first dialogue node
             // This node becomes the entry point for runtime execution
-            var entryPort = startNode.GetOutputPorts().FirstOrDefault()?.firstConnectedPort;
+            var entryPort = startNode.GetOutputPorts().FirstOrDefault()?.FirstConnectedPort;
             if (entryPort != null && entryPort.GetNode() is IDialogueNode entryDialogueNode)
             {
                 runtimeAsset.EntryNode = runtimeNodes[entryDialogueNode];
@@ -91,8 +91,8 @@ namespace Khairi.DialogueSystem.Editor
 
             // Get all variable nodes and convert them to runtime variable nodes, then add them to the runtime asset
             var graphVariables = graph.GetVariables();
-            var varCount = graph.variableCount;
-            if (graph.variableCount > 0)
+            var varCount = graph.VariableCount;
+            if (graph.VariableCount > 0)
             {
                 var runtimeVariables = new List<IRuntimeVariable>(varCount);
 
@@ -102,17 +102,17 @@ namespace Khairi.DialogueSystem.Editor
                     if (variable.TryGetDefaultValue(out Object unityObject))
                     {
                         // Debug.Log($"Variable Name: {variable.name} | Type: {variable.dataType} | Default Value: {unityObject}");
-                        runtimeVariables.Add(new UnityObjectRuntimeVariable(variable.name, unityObject, variable.dataType));
+                        runtimeVariables.Add(new UnityObjectRuntimeVariable(variable.Name, unityObject, variable.DataType));
                     }
                     else if (variable.TryGetDefaultValue(out object objectValue))
                     {
                         // Debug.Log($"Variable Name: {variable.name} | Type: {variable.dataType} | Default Value: {objectValue} | Json: {Unity.Serialization.Json.JsonSerialization.ToJson(objectValue, new() { Minified = true })}");
                         string defaultValueJson = Unity.Serialization.Json.JsonSerialization.ToJson(objectValue, new() { Minified = true });
-                        runtimeVariables.Add(new SystemObjectRuntimeVariable(variable.name, defaultValueJson, variable.dataType));
+                        runtimeVariables.Add(new SystemObjectRuntimeVariable(variable.Name, defaultValueJson, variable.DataType));
                     }
                     else
                     {
-                        Debug.LogError($"Failed to get default value for variable '{variable.name}' of type '{variable.dataType}' in '{graph.name}'");
+                        Debug.LogError($"Failed to get default value for variable '{variable.Name}' of type '{variable.DataType}' in '{graph.Name}'");
                     }
                 }
 

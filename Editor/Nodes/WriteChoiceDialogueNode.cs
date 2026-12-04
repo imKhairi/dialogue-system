@@ -79,7 +79,7 @@ namespace Khairi.DialogueSystem.Editor
 
             for (int choiceIndex = 0; choiceIndex < choicesCount; choiceIndex++)
             {
-                var nextNode = GetOutputPortByName($"{ResultOutputPrefix}{choiceIndex}").firstConnectedPort?.GetNode();
+                var nextNode = GetOutputPortByName($"{ResultOutputPrefix}{choiceIndex}").FirstConnectedPort?.GetNode();
                 if (nextNode is not IDialogueNode nextChoiceNode)
                     continue;
 

@@ -42,13 +42,13 @@ namespace Khairi.DialogueSystem.Editor
             if (runtimeNode is not ConditionRuntimeNode conditionRuntimeNode)
                 throw new InvalidOperationException($"Expected runtime node of type does not match editor node type.");
 
-            if (GetOutputPortByName(TrueOutputName).firstConnectedPort?.GetNode() is IDialogueNode trueNextNode &&
+            if (GetOutputPortByName(TrueOutputName).FirstConnectedPort?.GetNode() is IDialogueNode trueNextNode &&
                 runtimeNodes.TryGetValue(trueNextNode, out var trueRuntimeNode))
             {
                 conditionRuntimeNode.TrueNextNode = trueRuntimeNode;
             }
 
-            if (GetOutputPortByName(FalseOutputName).firstConnectedPort?.GetNode() is IDialogueNode falseNextNode &&
+            if (GetOutputPortByName(FalseOutputName).FirstConnectedPort?.GetNode() is IDialogueNode falseNextNode &&
                 runtimeNodes.TryGetValue(falseNextNode, out var falseRuntimeNode))
             {
                 conditionRuntimeNode.FalseNextNode = falseRuntimeNode;
